@@ -12,20 +12,35 @@
             font-family: 'Arial', sans-serif;
             background: radial-gradient(circle, #0a2e5c, #000000);
             color: white;
-            overflow: hidden;
+            overflow-x: hidden;
+            min-height: 100vh;
         }
 
         /* Pantallas */
         #pantalla-inicio, #pantalla-juego, #pantalla-final {
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Centrado absoluto para pantallas de inicio y final */
+        #pantalla-inicio, #pantalla-final {
             justify-content: center;
+            text-align: center;
             position: absolute;
             top: 0;
             left: 0;
+            right: 0;
+            bottom: 0;
+            margin: auto;
+        }
+
+        #pantalla-juego {
+            justify-content: flex-start;
         }
 
         /* Ocultar pantallas inactivas */
@@ -33,20 +48,19 @@
 
         /* --- PANTALLA DE INICIO --- */
         .encabezado-logos {
-            position: absolute;
-            top: 20px;
             width: 90%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
         }
         .encabezado-logos img {
-            max-height: 100px;
+            max-height: 80px;
             object-fit: contain;
         }
         #btn-iniciar, #btn-reiniciar {
-            padding: 20px 40px;
-            font-size: 30px;
+            padding: 15px 35px;
+            font-size: 26px;
             font-weight: bold;
             color: white;
             background: linear-gradient(to bottom, #ffcc00, #ff6600);
@@ -56,136 +70,305 @@
             text-transform: uppercase;
             box-shadow: 0px 0px 20px #ffcc00;
             transition: transform 0.2s;
+            margin-top: 20px;
         }
-        #btn-iniciar:hover, #btn-reiniciar:hover { transform: scale(1.1); }
+        #btn-iniciar:hover, #btn-reiniciar:hover { transform: scale(1.05); }
 
         /* --- PANTALLA DE JUEGO --- */
         .barra-superior {
-            position: absolute;
-            top: 20px;
             width: 90%;
             display: flex;
             justify-content: space-between;
-            font-size: 24px;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 22px;
             font-weight: bold;
         }
         .marcador {
             background: rgba(0, 0, 0, 0.7);
             padding: 10px 20px;
             border-radius: 10px;
-            border: 2px solid white;
+            border: 3px solid white;
+            min-width: 150px;
+            text-align: center;
+            transition: all 0.3s ease;
         }
-        #puntos-j1 { color: #00ccff; }
-        #puntos-j2 { color: #ff3366; }
+        .marcador.activo-j1 {
+            border-color: #00ccff;
+            box-shadow: 0 0 25px #00ccff;
+            background: rgba(0, 204, 255, 0.2);
+            transform: scale(1.1);
+        }
+        .marcador.activo-j2 {
+            border-color: #ff3366;
+            box-shadow: 0 0 25px #ff3366;
+            background: rgba(255, 51, 102, 0.2);
+            transform: scale(1.1);
+        }
+        #puntos-j1 { color: #00ccff; font-size: 28px; }
+        #puntos-j2 { color: #ff3366; font-size: 28px; }
 
         .ronda-info {
-            font-size: 28px;
+            font-size: 24px;
             color: #ffcc00;
             text-shadow: 2px 2px 4px black;
+            text-align: center;
         }
 
         .pantalla-pregunta {
             background: linear-gradient(to right, #003366, #005599);
             border: 6px solid silver;
             border-radius: 20px;
-            width: 70%;
-            padding: 30px;
+            width: 80%;
+            max-width: 900px;
+            padding: 20px 30px;
             text-align: center;
-            font-size: 28px;
+            font-size: 26px;
             font-weight: bold;
-            box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.3);
-            margin-bottom: 20px;
+            box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        /* Contenedor de Imagen de Pregunta */
+        .contenedor-imagen-pregunta {
+            width: 80%;
+            max-width: 900px;
+            height: 250px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 3px solid #444;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .contenedor-imagen-pregunta img, .contenedor-imagen-pregunta svg {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .placeholder-imagen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Indicador de Pulsador */
+        .indicador-pulsador {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .esperando-pulsacion {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffcc00;
+            border: 1px dashed #ffcc00;
+            animation: pulse 1.5s infinite;
+        }
+        .pulsado-j1 {
+            background: #00ccff;
+            color: black;
+            box-shadow: 0 0 20px #00ccff;
+        }
+        .pulsado-j2 {
+            background: #ff3366;
+            color: white;
+            box-shadow: 0 0 20px #ff3366;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
         }
 
         .opciones-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-            width: 70%;
+            width: 80%;
+            max-width: 900px;
+            margin-bottom: 20px;
         }
 
         .btn-opcion {
             background: linear-gradient(to bottom, #1a1a1a, #333333);
             color: white;
             border: 3px solid #666;
-            padding: 20px;
-            font-size: 20px;
+            padding: 15px;
+            font-size: 18px;
             border-radius: 10px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        .btn-opcion:disabled { cursor: not-allowed; }
+        .btn-opcion:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
 
         /* Distintivos de Jugadores */
-        .seleccion-j1 { border-color: #00ccff; box-shadow: 0 0 15px #00ccff; }
-        .seleccion-j2 { border-color: #ff3366; box-shadow: 0 0 15px #ff3366; }
-        .correcto { background: #28a745 !important; border-color: white !important; }
-        .incorrecto { background: #dc3545 !important; border-color: white !important; }
+        .seleccion-j1 { border-color: #00ccff !important; box-shadow: 0 0 15px #00ccff; background: rgba(0, 204, 255, 0.2) !important; }
+        .seleccion-j2 { border-color: #ff3366 !important; box-shadow: 0 0 15px #ff3366; background: rgba(255, 51, 102, 0.2) !important; }
+        .correcto { background: #28a745 !important; border-color: white !important; color: white !important; }
+        .incorrecto { background: #dc3545 !important; border-color: white !important; color: white !important; }
 
         #reloj {
-            font-size: 50px;
+            font-size: 44px;
             font-weight: bold;
             color: #ffcc00;
-            margin: 20px 0;
+            margin: 5px 0 15px 0;
             text-shadow: 2px 2px 5px black;
         }
 
         #mensaje-turno {
-            margin-top: 20px;
-            font-size: 24px;
+            margin-top: 10px;
+            font-size: 22px;
             font-weight: bold;
-            color: #00ccff;
+            color: #ffcc00;
+            text-align: center;
+        }
+
+        /* Instrucciones de teclas */
+        .guia-teclas {
+            display: flex;
+            gap: 40px;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .tecla-badge {
+            background: #444;
+            border: 2px solid #888;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-family: monospace;
+            font-weight: bold;
         }
 
         /* --- PANTALLA FINAL --- */
         #texto-ganador {
-            font-size: 50px;
+            font-size: 45px;
             color: #ffcc00;
             margin-bottom: 40px;
             text-align: center;
             text-shadow: 3px 3px 10px black;
+            line-height: 1.4;
         }
 
+        /* Custom alert message box (evita usar alerts molestos del navegador) */
+        #caja-alerta {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(220, 53, 69, 0.95);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            border: 2px solid white;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: opacity 0.3s;
+        }
     </style>
 </head>
 <body>
 
+    <!-- ELEMENTOS DE AUDIO -->
     <audio id="audio-fondo" loop src="audio-fondo.mp3"></audio>
-<audio id="audio-btn" src="audio-btn.mp3"></audio>
-<audio id="audio-correcto" src="audio-correcto.mp3"></audio>
-<audio id="audio-incorrecto" src="audio-incorrecto.mp3"></audio>
-<audio id="audio-pregunta" src="audio-pregunta.mp3"></audio>
+    <audio id="audio-btn" src="audio-btn.mp3"></audio>
+    <audio id="audio-correcto" src="audio-correcto.mp3"></audio>
+    <audio id="audio-incorrecto" src="audio-incorrecto.mp3"></audio>
+    <audio id="audio-pregunta" src="audio-pregunta.mp3"></audio>
 
-   <div id="pantalla-inicio">
-    <div class="encabezado-logos">
-        <!-- IMÁGENES CORREGIDAS (se agregó el .png a la primera) -->
-        <img src="image_bdbcb2.png" alt="Logo 1">
-        <img src="image_bdbcce.png" alt="Logo 2">
-    </div>
-        <h1 style="font-size: 60px; color: #ffcc00; text-shadow: 3px 3px 5px black;">Reto de Funciones</h1>
+    <!-- Caja de alertas personalizada -->
+    <div id="caja-alerta" class="oculto"></div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div id="pantalla-inicio">
+        <div class="encabezado-logos">
+            <img src="image_bdbcb2.png" alt="Logo 1" onerror="this.style.display='none'">
+            <img src="image_bdbcce.png" alt="Logo 2" onerror="this.style.display='none'">
+        </div>
+        <h1 style="font-size: 55px; color: #ffcc00; text-shadow: 3px 3px 5px black; margin: 10px 0; text-align: center;">Reto de Funciones</h1>
+        
+        <!-- TEXTO SELECCIONADO: Editado con un estilo estético de neón y gran legibilidad -->
+        <p style="font-size: 21px; color: #f1f5f9; margin: 10px 0 30px 0; text-align: center; max-width: 700px; line-height: 1.6; text-shadow: 2px 2px 4px rgba(0,0,0,0.9);">
+            ¡<span style="color: #ffcc00; font-weight: bold; text-shadow: 0 0 12px rgba(255, 204, 0, 0.6);">Compitan por responder primero</span>! 
+            Presiona tu <span style="color: #00ccff; font-weight: bold; text-shadow: 0 0 12px rgba(0, 204, 255, 0.6);">tecla asignada</span> para ganar el turno y poder responder la pregunta.
+        </p>
+        
         <button id="btn-iniciar">¡Hora de jugar!</button>
     </div>
 
+    <!-- PANTALLA DE JUEGO -->
     <div id="pantalla-juego" class="oculto">
         <div class="barra-superior">
-            <div class="marcador">Jugador 1: <span id="puntos-j1">0</span></div>
-            <div class="ronda-info">RONDA <span id="ronda-actual">1</span> <br><span id="multiplicador" style="font-size: 16px;">(Puntos Normales)</span></div>
-            <div class="marcador">Jugador 2: <span id="puntos-j2">0</span></div>
+            <div class="marcador" id="contenedor-marcador-j1">
+                Jugador 1 (Azul)<br>
+                <span id="puntos-j1">0</span>
+            </div>
+            <div class="ronda-info">
+                RONDA <span id="ronda-actual">1</span> <br>
+                <span id="multiplicador" style="font-size: 16px;">(Puntos Normales)</span>
+            </div>
+            <div class="marcador" id="contenedor-marcador-j2">
+                Jugador 2 (Rojo)<br>
+                <span id="puntos-j2">0</span>
+            </div>
         </div>
 
         <div class="pantalla-pregunta" id="texto-pregunta">
             Cargando pregunta...
         </div>
 
+        <!-- SECCIÓN DE IMÁGENES DEBAJO DE LAS PREGUNTAS (SVG SIN PISTAS DE TEXTO) -->
+        <div class="contenedor-imagen-pregunta">
+            <div id="placeholder-pregunta" class="placeholder-imagen">
+                <!-- Se inyecta dinámicamente el SVG aquí -->
+            </div>
+        </div>
+
+        <!-- INDICADOR VISUAL DE QUIÉN TIENE EL TURNO / PULSADOR -->
+        <div id="status-pulsador" class="indicador-pulsador esperando-pulsacion">
+            ¡PRESIONA TU TECLA CUANDO SEPAS LA RESPUESTA!
+        </div>
+
         <div id="reloj">15</div>
 
         <div class="opciones-grid" id="contenedor-opciones">
-            </div>
+            <!-- Botones de opciones cargados dinámicamente -->
+        </div>
 
-        <div id="mensaje-turno">Turno del Jugador 1</div>
+        <div id="mensaje-turno">Esperando pulsador...</div>
+
+        <!-- Guía de teclado permanente para los jugadores -->
+        <div class="guia-teclas">
+            <div>🔵 <span style="color:#00ccff; font-weight:bold;">Jugador 1:</span> Presiona <span class="tecla-badge">A</span></div>
+            <div>🔴 <span style="color:#ff3366; font-weight:bold;">Jugador 2:</span> Presiona <span class="tecla-badge">Ñ</span></div>
+        </div>
     </div>
 
+    <!-- PANTALLA FINAL (PERFECTAMENTE CENTRADA) -->
     <div id="pantalla-final" class="oculto">
         <div id="texto-ganador">¡Felicidades Jugador X!</div>
         <button id="btn-reiniciar">Jugar de Nuevo</button>
@@ -195,37 +378,69 @@
         // BASE DE PREGUNTAS (4 por ronda, ordenadas por nivel)
         const bancoPreguntas = [
             // --- RONDA 1: Conceptos Básicos e Identificación Visual ---
-            { p: "¿Qué forma gráfica tiene una función cuadrática?", op: ["Línea recta", "Parábola", "Círculo", "Onda"], correcta: 1 }, // Parábola es índice 1
-            { p: "En la función y = mx + b, ¿qué representa la 'b'?", op: ["La pendiente", "Intersección en X", "Intersección en Y", "El vértice"], correcta: 2 }, // Intersección en Y es índice 2
-            { p: "La gráfica de una función lineal polinómica se extiende infinitamente, su dominio es:", op: ["Todos los números reales", "Solo los números positivos", "Números enteros", "Del cero al infinito"], correcta: 0 }, // Todos los reales es índice 0
-            { p: "Si una función asigna a cada elemento de X exactamente un elemento de Y, se llama:", op: ["Relación cualquiera", "Función explícita o legítima", "Ecuación cuadrática", "Discontinuidad"], correcta: 1 }, // Función explícita es índice 1
+            { p: "¿Qué forma gráfica tiene una función cuadrática?", op: ["Línea recta", "Parábola", "Círculo", "Onda"], correcta: 1 },
+            { p: "En la función y = mx + b, ¿qué representa la 'b'?", op: ["La pendiente", "Intersección en X", "Intersección en Y", "El vértice"], correcta: 2 },
+            { p: "La gráfica de una función lineal polinómica se extiende infinitamente, su dominio es:", op: ["Todos los números reales", "Solo los números positivos", "Números enteros", "Del cero al infinito"], correcta: 0 },
+            { p: "Si una función asigna a cada elemento de X exactamente un elemento de Y, se llama:", op: ["Relación cualquiera", "Función explícita o legítima", "Ecuación cuadrática", "Discontinuidad"], correcta: 1 },
 
             // --- RONDA 2: Elementos de la Gráfica y Pendientes ---
-            { p: "¿Cuál es el vértice de la gráfica de la función y = x²?", op: ["(1, 1)", "(0, 0)", "(-1, 1)", "(0, 1)"], correcta: 1 }, // (0,0) es índice 1
-            { p: "Si la gráfica es una línea recta horizontal, su pendiente es:", op: ["Cero", "Infinita", "Positiva", "Negativa"], correcta: 0 }, // Cero es índice 0
-            { p: "En la función lineal y = -3x + 2, la pendiente de la recta es:", op: ["Positiva y creciente", "Negativa y decreciente", "Cero y horizontal", "No tiene pendiente"], correcta: 1 }, // Negativa y decreciente es índice 1
-            { p: "¿Cómo se le llama al punto más alto o más bajo de una parábola?", op: ["Foco", "Directriz", "Vértice", "Eje de simetría"], correcta: 2 }, // Vértice es índice 2
+            { p: "¿Cuál es el vértice de la gráfica de la función y = x²?", op: ["(1, 1)", "(0, 0)", "(-1, 1)", "(0, 1)"], correcta: 1 },
+            { p: "Si la gráfica es una línea recta horizontal, su pendiente es:", op: ["Cero", "Infinita", "Positiva", "Negativa"], correcta: 0 },
+            { p: "En la función lineal y = -3x + 2, la pendiente de la recta es:", op: ["Positiva y creciente", "Negativa y decreciente", "Cero y horizontal", "No tiene pendiente"], correcta: 1 },
+            { p: "¿Cómo se le llama al punto más alto o más bajo de una parábola?", op: ["Foco", "Directriz", "Vértice", "Eje de simetría"], correcta: 2 },
 
             // --- RONDA 3: Comportamiento Avanzado y Modelado ---
-            { p: "Si en y = ax² + bx + c, el valor de 'a' es negativo, la parábola...", op: ["Abre hacia la derecha", "Abre hacia arriba", "Abre hacia abajo", "Es una recta"], correcta: 2 }, // Abre hacia abajo es índice 2
-            { p: "De las siguientes opciones, ¿cuál representa una función lineal?", op: ["y = x² + 2", "y = 3x - 5", "y = x³", "y = 1/x"], correcta: 1 }, // y = 3x - 5 es índice 1
-            { p: "Si una función cuadrática no corta nunca al eje X, significa que sus raíces son:", op: ["Reales e iguales", "Enteras y positivas", "Imaginarias o complejas", "No existen funciones así"], correcta: 2 }, // Imaginarias o complejas es índice 2
-            { p: "Si multiplicamos la pendiente de dos rectas perpendiculares, el resultado siempre es:", op: ["1", "0", "-1", "Infinito"], correcta: 2 } // -1 es índice 2
+            { p: "Si en y = ax² + bx + c, el valor de 'a' es negativo, la parábola...", op: ["Abre hacia la derecha", "Abre hacia arriba", "Abre hacia abajo", "Es una recta"], correcta: 2 },
+            { p: "De las siguientes opciones, ¿cuál representa una función lineal?", op: ["y = x² + 2", "y = 3x - 5", "y = x³", "y = 1/x"], correcta: 1 },
+            { p: "Si una función cuadrática no corta nunca al eje X, significa que sus raíces son:", op: ["Reales e iguales", "Enteras y positivas", "Imaginarias o complejas", "No existen funciones así"], correcta: 2 },
+            { p: "Si multiplicamos la pendiente de dos rectas perpendiculares, el resultado siempre es:", op: ["1", "0", "-1", "Infinito"], correcta: 2 }
         ];
 
-        // Nueva variable para almacenar las preguntas mezcladas
+        // SVGs dinámicos sin respuestas o pistas escritas de texto
+        const svgAlternativos = [
+            // Pregunta 1: Parábola
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="100" x2="190" y2="100" stroke="#666" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><path d="M 40,20 Q 100,140 160,20" fill="none" stroke="#00ccff" stroke-width="4"/><circle cx="100" cy="80" r="4" fill="yellow"/></svg>`,
+            // Pregunta 2: Intersección Y
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="80" x2="190" y2="80" stroke="#666" stroke-width="2"/><line x1="80" y1="10" x2="80" y2="110" stroke="#666" stroke-width="2"/><line x1="20" y1="110" x2="180" y2="30" stroke="#ff3366" stroke-width="4"/><circle cx="80" cy="80" r="5" fill="#ffcc00"/><circle cx="80" cy="50" r="6" fill="#00ffcc"/></svg>`,
+            // Pregunta 3: Dominio Reales
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="60" x2="190" y2="60" stroke="#666" stroke-width="2" stroke-dasharray="4"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><line x1="20" y1="100" x2="180" y2="20" stroke="#ffcc00" stroke-width="4"/></svg>`,
+            // Pregunta 4: Definición Función (Asociación)
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><rect x="20" y="20" width="50" height="80" rx="10" fill="rgba(0,200,255,0.2)" stroke="#00ccff"/><rect x="130" y="20" width="50" height="80" rx="10" fill="rgba(255,51,102,0.2)" stroke="#ff3366"/><circle cx="45" cy="40" r="5" fill="white"/><circle cx="45" cy="70" r="5" fill="white"/><circle cx="155" cy="40" r="5" fill="white"/><circle cx="155" cy="70" r="5" fill="white"/><path d="M 50,40 L 150,40 M 50,70 L 150,70" stroke="yellow" stroke-width="2"/></svg>`,
+            // Pregunta 5: Vértice y=x²
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="90" x2="190" y2="90" stroke="#666" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><path d="M 50,20 Q 100,90 150,20" fill="none" stroke="#00ccff" stroke-width="4"/><circle cx="100" cy="90" r="6" fill="#ff3366"/></svg>`,
+            // Pregunta 6: Pendiente cero
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="80" x2="190" y2="80" stroke="#666" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><line x1="20" y1="50" x2="180" y2="50" stroke="#ffcc00" stroke-width="4"/></svg>`,
+            // Pregunta 7: y=-3x+2
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="80" x2="190" y2="80" stroke="#666" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><line x1="40" y1="15" x2="160" y2="105" stroke="#ff3366" stroke-width="4"/></svg>`,
+            // Pregunta 8: Vértice Parábola
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><path d="M 50,100 Q 100,20 150,100" fill="none" stroke="#00ccff" stroke-width="4"/><circle cx="100" cy="20" r="6" fill="yellow"/></svg>`,
+            // Pregunta 9: "a" es negativo
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="100" x2="190" y2="100" stroke="#666" stroke-width="1"/><path d="M 40,110 Q 100,20 160,110" fill="none" stroke="#ff3366" stroke-width="4"/></svg>`,
+            // Pregunta 10: y = 3x - 5
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="70" x2="190" y2="70" stroke="#666" stroke-width="1"/><line x1="60" y1="10" x2="60" y2="110" stroke="#666" stroke-width="1"/><line x1="20" y1="110" x2="140" y2="10" stroke="#ffcc00" stroke-width="3"/></svg>`,
+            // Pregunta 11: Raíces complejas (No corta eje X)
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="10" y1="90" x2="190" y2="90" stroke="#666" stroke-width="2"/><line x1="100" y1="10" x2="100" y2="110" stroke="#666" stroke-width="2"/><path d="M 50,20 Q 100,55 150,20" fill="none" stroke="#00ccff" stroke-width="4"/></svg>`,
+            // Pregunta 12: Rectas perpendiculares
+            `<svg viewBox="0 0 200 120" width="100%" height="100%"><line x1="30" y1="100" x2="170" y2="20" stroke="#00ccff" stroke-width="3"/><line x1="60" y1="10" x2="140" y2="110" stroke="#ff3366" stroke-width="3"/><rect x="92" y="52" width="10" height="10" fill="none" stroke="yellow" transform="rotate(25 92 52)"/></svg>`
+        ];
+
+        // Variables para preguntas barajadas
         let preguntasDelJuego = [];
 
-        // VARIABLES DE ESTADO
+        // VARIABLES DE ESTADO DEL JUEGO
         let rondaActual = 1;
         let preguntaActual = 0;
         let puntosJ1 = 0;
         let puntosJ2 = 0;
-        let turno = 1; // 1 = J1, 2 = J2
-        let eleccionJ1 = null;
-        let eleccionJ2 = null;
+        
         let tiempo = 15;
         let intervaloReloj;
+        let juegoTerminado = false;
+
+        // VARIABLES DE CONTROL DE TURNOS Y PULSADORES (BUZZER)
+        let jugadorConTurno = null; 
+        let esperandoPulsacion = false;
+        let respuestaSeleccionada = false;
 
         // ELEMENTOS DOM
         const pInicio = document.getElementById('pantalla-inicio');
@@ -241,6 +456,10 @@
         const puntosDomJ2 = document.getElementById('puntos-j2');
         const rondaDom = document.getElementById('ronda-actual');
         const multDom = document.getElementById('multiplicador');
+        const statusPulsador = document.getElementById('status-pulsador');
+        const contenedorMarcadorJ1 = document.getElementById('contenedor-marcador-j1');
+        const contenedorMarcadorJ2 = document.getElementById('contenedor-marcador-j2');
+        const placeholderPregunta = document.getElementById('placeholder-pregunta');
 
         // AUDIOS
         const sfxBtn = document.getElementById('audio-btn');
@@ -251,14 +470,14 @@
 
         function reproducirSonido(audio) {
             audio.currentTime = 0;
-            audio.play().catch(e => console.log("Bloqueo de audio del navegador"));
+            audio.play().catch(e => console.log("Bloqueo de audio o archivo faltante"));
         }
 
         // EVENTOS
         btnIniciar.addEventListener('click', () => {
             reproducirSonido(sfxBtn);
-            musicaFondo.volume = 0.3;
-            musicaFondo.play().catch(e => console.log("Bloqueo de audio"));
+            musicaFondo.volume = 0.25;
+            musicaFondo.play().catch(e => console.log("Se requiere interacción directa"));
             iniciarJuego();
         });
 
@@ -267,7 +486,7 @@
             iniciarJuego();
         });
 
-        // Función auxiliar para mezclar un sub-arreglo (Algoritmo Fisher-Yates)
+        // Mezclar sub-arreglos conservando la progresión (Fisher-Yates)
         function mezclarArreglo(arreglo) {
             for (let i = arreglo.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -281,15 +500,18 @@
             pFinal.classList.add('oculto');
             pJuego.classList.remove('oculto');
             
-            puntosJ1 = 0; puntosJ2 = 0; rondaActual = 1; preguntaActual = 0;
+            puntosJ1 = 0; 
+            puntosJ2 = 0; 
+            rondaActual = 1; 
+            preguntaActual = 0;
+            juegoTerminado = false;
             
-            // SELECCIÓN ALEATORIA CONTROLADA POR RONDAS:
-            // Separamos el banco original en sus respectivas rondas de origen
-            const ronda1 = bancoPreguntas.slice(0, 4);
-            const ronda2 = bancoPreguntas.slice(4, 8);
-            const ronda3 = bancoPreguntas.slice(8, 12);
+            // Estructura las preguntas del juego manteniendo la clasificación de rondas original
+            const ronda1 = bancoPreguntas.slice(0, 4).map((preg, idx) => ({ ...preg, originalIndex: idx }));
+            const ronda2 = bancoPreguntas.slice(4, 8).map((preg, idx) => ({ ...preg, originalIndex: idx + 4 }));
+            const ronda3 = bancoPreguntas.slice(8, 12).map((preg, idx) => ({ ...preg, originalIndex: idx + 8 }));
             
-            // Mezclamos cada bloque de forma independiente para mantener la progresión pedagógica
+            // Al mezclar las preguntas, guardamos su índice original para asociarles su imagen correcta
             preguntasDelJuego = [
                 ...mezclarArreglo([...ronda1]),
                 ...mezclarArreglo([...ronda2]),
@@ -302,26 +524,41 @@
 
         function cargarPregunta() {
             reproducirSonido(sfxPregunta);
-            // Configurar ronda (4 preguntas por ronda)
+
+            // Ajuste de rondas (4 preguntas por ronda)
             if (preguntaActual >= 4) rondaActual = 2;
             if (preguntaActual >= 8) rondaActual = 3;
             rondaDom.innerText = rondaActual;
             multDom.innerText = rondaActual === 1 ? "(Puntos Normales)" : (rondaActual === 2 ? "(Puntos Dobles)" : "(Puntos Triples)");
 
-            turno = 1;
-            eleccionJ1 = null; eleccionJ2 = null;
-            msjTurno.innerText = "Turno del Jugador 1";
-            msjTurno.style.color = "#00ccff";
+            // Limpieza y estado inicial del pulsador para cada pregunta
+            jugadorConTurno = null;
+            esperandoPulsacion = true;
+            respuestaSeleccionada = false;
 
-            // ¡OJO! Aquí cambiamos 'bancoPreguntas' por 'preguntasDelJuego'
-            const datos = preguntasDelJuego[preguntaActual];
-            txtPregunta.innerText = datos.p;
+            contenedorMarcadorJ1.className = 'marcador';
+            contenedorMarcadorJ2.className = 'marcador';
+
+            statusPulsador.className = 'indicador-pulsador esperando-pulsacion';
+            statusPulsador.innerText = "¡Presionen su tecla para responder! [J1: A]  [J2: Ñ]";
             
+            msjTurno.innerText = "Esperando que un jugador pulse su tecla...";
+            msjTurno.style.color = "#ffcc00";
+
+            const datos = preguntasDelJuego[preguntaActual];
+            txtPregunta.innerText = `${preguntaActual + 1}. ${datos.p}`;
+            
+            // --- CARGAR SVG DIRECTAMENTE SIN RESPUESTA EN TEXTO ---
+            const idxOriginal = datos.originalIndex;
+            placeholderPregunta.innerHTML = svgAlternativos[idxOriginal];
+
+            // Cargar botones de opciones deshabilitados al inicio (deben pulsar primero)
             contenedorOpciones.innerHTML = '';
             datos.op.forEach((opcion, index) => {
                 const btn = document.createElement('button');
                 btn.className = 'btn-opcion';
                 btn.innerText = opcion;
+                btn.disabled = true; 
                 btn.onclick = () => seleccionarOpcion(index, btn);
                 contenedorOpciones.appendChild(btn);
             });
@@ -343,99 +580,143 @@
             }, 1000);
         }
 
+        // CAPTURA DE TECLADO PARA EL PULSADOR (BUZZER)
+        window.addEventListener('keydown', (e) => {
+            // Solo procesar si estamos en el juego y esperando pulsación
+            if (!esperandoPulsacion || juegoTerminado || pJuego.classList.contains('oculto')) return;
+
+            const tecla = e.key.toLowerCase();
+
+            // Jugador 1: Tecla 'a' o 'A'
+            if (tecla === 'a') {
+                activarPulsadorJugador(1);
+            }
+            // Jugador 2: Tecla 'ñ', 'Ñ' o alternativas comunes como ';' o 'l' (teclado inglés)
+            else if (tecla === 'ñ' || tecla === ';' || tecla === 'l' && e.code === 'Semicolon') {
+                activarPulsadorJugador(2);
+            }
+        });
+
+        // Activa el derecho de responder para el primer jugador en reaccionar
+        function activarPulsadorJugador(numJugador) {
+            esperandoPulsacion = false;
+            jugadorConTurno = numJugador;
+            reproducirSonido(sfxBtn);
+
+            // Destacar de inmediato al jugador correspondiente
+            if (numJugador === 1) {
+                statusPulsador.className = "indicador-pulsador pulsado-j1";
+                statusPulsador.innerText = "¡JUGADOR 1 (AZUL) PULSÓ PRIMERO!";
+                contenedorMarcadorJ1.className = 'marcador activo-j1';
+                msjTurno.innerText = "¡Turno del Jugador 1! Selecciona una opción en pantalla.";
+                msjTurno.style.color = "#00ccff";
+            } else {
+                statusPulsador.className = "indicador-pulsador pulsado-j2";
+                statusPulsador.innerText = "¡JUGADOR 2 (ROJO) PULSÓ PRIMERO!";
+                contenedorMarcadorJ2.className = 'marcador activo-j2';
+                msjTurno.innerText = "¡Turno del Jugador 2! Selecciona una opción en pantalla.";
+                msjTurno.style.color = "#ff3366";
+            }
+
+            // Habilitar los botones para que el jugador con turno pueda responder
+            const botones = document.querySelectorAll('.btn-opcion');
+            botones.forEach(b => {
+                b.disabled = false;
+            });
+        }
+
         function seleccionarOpcion(indice, botonElemento) {
+            if (respuestaSeleccionada) return;
+            respuestaSeleccionada = true;
+            
             reproducirSonido(sfxBtn);
             clearInterval(intervaloReloj);
 
-            if (turno === 1) {
-                eleccionJ1 = indice;
+            // Agregar color identificativo a la opción seleccionada
+            if (jugadorConTurno === 1) {
                 botonElemento.classList.add('seleccion-j1');
-                turno = 2;
-                msjTurno.innerText = "Turno del Jugador 2";
-                msjTurno.style.color = "#ff3366";
-                iniciarReloj(); // Reiniciar tiempo para J2
-            } else if (turno === 2) {
-                eleccionJ2 = indice;
+            } else {
                 botonElemento.classList.add('seleccion-j2');
-                msjTurno.innerText = "Evaluando...";
-                msjTurno.style.color = "white";
-                setTimeout(evaluarRespuestas, 1000);
             }
+
+            msjTurno.innerText = "Evaluando respuesta...";
+            msjTurno.style.color = "white";
+
+            setTimeout(() => evaluarRespuesta(indice), 1000);
         }
 
         function tiempoAgotado() {
-            if (turno === 1) {
-                eleccionJ1 = -1; // -1 significa que no contestó
-                turno = 2;
-                msjTurno.innerText = "Tiempo agotado. Turno del Jugador 2";
-                msjTurno.style.color = "#ff3366";
-                iniciarReloj();
-            } else {
-                eleccionJ2 = -1;
-                msjTurno.innerText = "Tiempo agotado. Evaluando...";
-                msjTurno.style.color = "white";
-                setTimeout(evaluarRespuestas, 1000);
-            }
+            clearInterval(intervaloReloj);
+            respuestaSeleccionada = true;
+            esperandoPulsacion = false;
+            
+            // Deshabilitar todas las opciones
+            const botones = document.querySelectorAll('.btn-opcion');
+            botones.forEach(b => b.disabled = true);
+
+            reproducirSonido(sfxIncorrecto);
+            msjTurno.innerText = "¡Se agotó el tiempo de espera!";
+            msjTurno.style.color = "#dc3545";
+
+            // Mostrar cuál era la correcta
+            const correcta = preguntasDelJuego[preguntaActual].correcta;
+            botones[correcta].classList.add('correcto');
+
+            avanzarSiguientePregunta();
         }
 
-        function evaluarRespuestas() {
+        function evaluarRespuesta(eleccion) {
             const correcta = preguntasDelJuego[preguntaActual].correcta;
             const botones = document.querySelectorAll('.btn-opcion');
             
-            // Deshabilitar botones para que no sigan clickeando
+            // Deshabilitar todos los botones para evitar doble clic
             botones.forEach(b => b.disabled = true);
             
-            // Mostrar la respuesta correcta pintándola de verde
+            // Mostrar visualmente el acierto verde
             botones[correcta].classList.add('correcto');
 
-            let puntosGanados = 1 * rondaActual; // Multiplicador de ronda
-            let alguienAcertó = false;
-            let alguienFalló = false;
+            let puntosGanados = 1 * rondaActual; // Aplica multiplicador según la ronda actual
 
-            // --- EVALUACIÓN INDEPENDIENTE JUGADOR 1 ---
-            if (eleccionJ1 === correcta) { 
-                puntosJ1 += puntosGanados; 
-                alguienAcertó = true;
-            } else if (eleccionJ1 !== -1) {
-                // Si contestó pero se equivocó, pintamos su botón de rojo transparente
-                botones[eleccionJ1].style.background = "rgba(220, 53, 69, 0.6)";
-                alguienFalló = true;
-            }
-
-            // --- EVALUACIÓN INDEPENDIENTE JUGADOR 2 ---
-            if (eleccionJ2 === correcta) { 
-                puntosJ2 += puntosGanados; 
-                alguienAcertó = true;
-            } else if (eleccionJ2 !== -1) {
-                // Si contestó pero se equivocó, pintamos su botón de rojo transparente
-                botones[eleccionJ2].style.background = "rgba(220, 53, 69, 0.6)";
-                alguienFalló = true;
-            }
-
-            // --- LÓGICA DE AUDIO INTELIGENTE ---
-            // Si ambos acertaron o al menos uno sumó puntos, suena correcto
-            if (alguienAcertó) {
+            if (eleccion === correcta) {
                 reproducirSonido(sfxCorrecto);
-                msjTurno.innerText = "¡Puntos asignados!";
-                msjTurno.style.color = "#28a745";
+                
+                if (jugadorConTurno === 1) {
+                    puntosJ1 += puntosGanados;
+                    msjTurno.innerText = `¡Correcto! Jugador 1 gana +${puntosGanados} puntos.`;
+                    msjTurno.style.color = "#00ccff";
+                } else {
+                    puntosJ2 += puntosGanados;
+                    msjTurno.innerText = `¡Correcto! Jugador 2 gana +${puntosGanados} puntos.`;
+                    msjTurno.style.color = "#ff3366";
+                }
             } else {
-                // Si nadie le atinó o se les acabó el tiempo
                 reproducirSonido(sfxIncorrecto);
-                msjTurno.innerText = "¡Nadie acertó en esta ronda!";
+                // Pintar la elección incorrecta de rojo
+                botones[eleccion].classList.add('incorrecto');
+                
+                if (jugadorConTurno === 1) {
+                    msjTurno.innerText = "¡Incorrecto! Jugador 1 falló la respuesta.";
+                } else {
+                    msjTurno.innerText = "¡Incorrecto! Jugador 2 falló la respuesta.";
+                }
                 msjTurno.style.color = "#dc3545";
             }
 
             actualizarMarcadores();
+            avanzarSiguientePregunta();
+        }
 
-            // Esperar 3 segundos para que vean los resultados antes de la siguiente pregunta
+        function avanzarSiguientePregunta() {
+            // Esperar 3.5 segundos para mostrar el resultado y puntajes
             setTimeout(() => {
                 preguntaActual++;
                 if (preguntaActual < preguntasDelJuego.length) {
                     cargarPregunta();
                 } else {
+                    juegoTerminado = true;
                     mostrarFinal();
                 }
-            }, 3500); // Le di medio segundo más para que de tiempo de asimilar el puntaje
+            }, 3500);
         }
 
         function actualizarMarcadores() {
@@ -449,11 +730,11 @@
             
             let mensaje = "";
             if (puntosJ1 > puntosJ2) {
-                mensaje = "¡Felicidades Jugador 1!<br>Haz ganado el juego.";
+                mensaje = `🏆 ¡Felicidades Jugador 1! 🔵<br><span style="font-size:30px; display:block; margin-top:15px;">Has ganado el encuentro con ${puntosJ1} puntos.</span>`;
             } else if (puntosJ2 > puntosJ1) {
-                mensaje = "¡Felicidades Jugador 2!<br>Haz ganado el juego.";
+                mensaje = `🏆 ¡Felicidades Jugador 2! 🔴<br><span style="font-size:30px; display:block; margin-top:15px;">Has ganado el encuentro con ${puntosJ2} puntos.</span>`;
             } else {
-                mensaje = "¡Felicidades a ambos Jugadores!<br>Es un empate.";
+                mensaje = `🤝 ¡Es un empate asombroso!<br><span style="font-size:30px; display:block; margin-top:15px;">Ambos jugadores lograron ${puntosJ1} puntos.</span>`;
             }
             
             document.getElementById('texto-ganador').innerHTML = mensaje;
